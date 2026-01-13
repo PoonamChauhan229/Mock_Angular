@@ -1,0 +1,21 @@
+<div class="container">
+  <input 
+    type="text" 
+    placeholder="Search by title or author..." 
+    [(ngModel)]="searchTerm"
+    (input)="filterBooks()"
+    class="search-input"
+  />
+
+  <div class="book-list">
+    <div 
+      *ngFor="let book of filteredBooks; trackBy: trackByBook"
+      class="book-card"
+      [ngClass]="{'selected': selectedBook === book}"
+      (click)="selectBook(book)"
+    >
+      <h3>{{ book.title }}</h3>
+      <p>Author: {{ book.author_name ? book.author_name.join(', ') : 'Unknown' }}</p>
+    </div>
+  </div>
+</div>
